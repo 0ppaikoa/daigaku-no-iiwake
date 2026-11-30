@@ -1,4 +1,6 @@
 ---
+import 'normalize.css/normalize.css';
+
 const title = '大学の言い訳';
 const description = '筑波大の学生宿舎と寄宿料の記録（非公式）';
 ---
@@ -20,55 +22,3 @@ const description = '筑波大の学生宿舎と寄宿料の記録（非公式�
     </main>
   </body>
 </html>
-
-<style>
-  :root {
-    color-scheme: light;
-    --ink: #1a1a1a;
-    --muted: #5a5a5a;
-    --accent: #b42318;
-    --paper: #fffdf8;
-  }
-
-  * {
-    box-sizing: border-box;
-  }
-
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    line-height: 1.8;
-  }
-
-  main {
-    max-width: 42rem;
-    margin: 0 auto;
-    padding: 4rem 1.25rem;
-  }
-
-  .site-name {
-    margin: 0 0 2rem;
-    color: var(--accent);
-    font-size: 0.875rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-  }
-
-  h1 {
-    margin: 0 0 1rem;
-    font-size: clamp(1.75rem, 5vw, 2.75rem);
-    line-height: 1.3;
-  }
-
-  .lead {
-    margin: 0 0 2rem;
-    font-size: 1.125rem;
-  }
-
-  .note {
-    margin: 0;
-    color: var(--muted);
-    font-size: 0.875rem;
-  }
-</style>
