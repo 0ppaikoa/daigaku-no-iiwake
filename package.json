@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "astro": "^7.4.13",
-    "normalize.css": "^8.0.1"
+    "normalize.css": "^8.0.1",
+    "sakura.css": "^1.5.1"
   }
 }

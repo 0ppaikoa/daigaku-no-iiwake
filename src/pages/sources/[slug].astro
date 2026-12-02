@@ -1,0 +1,60 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { formatDate, toDateString } from '../../lib/format';
+import { url } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const sources = await getCollection('sources');
+
+  return sources.map((source) => ({
+    params: { slug: source.id },
+    props: { source },
+  }));
+}
+
+const { source } = Astro.props;
+const { Content } = await render(source);
+
+const citingRecords = (await getCollection('records')).filter((record) =>
+  record.data.sources.includes(source.id),
+);
+---
+
+<Base title={source.data.title} description={`${source.data.publisher}が発行した資料`}>
+  <article>
+    <h1>{source.data.title}</h1>
+    <p>
+      <time datetime={toDateString(source.data.date)}>{formatDate(source.data.date)}</time>
+    </p>
+
+    <dl>
+      <dt>発行元</dt>
+      <dd>{source.data.publisher}</dd>
+      <dt>URL</dt>
+      <dd>
+        {source.data.url ? <a href={source.data.url}>{source.data.url}</a> : '未登録'}
+      </dd>
+      <dt>取得日</dt>
+      <dd>{source.data.accessed ? formatDate(source.data.accessed) : '未記録'}</dd>
+    </dl>
+
+    <h2>資料の内容</h2>
+    <Content />
+
+    <h2>この資料を出典にしている記録</h2>
+    {citingRecords.length > 0 ? (
+      <ul>
+        {citingRecords.map((record) => (
+          <li>
+            <a href={url(`records/${record.id}/`)}>{record.data.title}</a>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p>まだありません。</p>
+    )}
+  </article>
+
+  <p><a href={url('sources/')}>資料の一覧に戻る</a></p>
+</Base>

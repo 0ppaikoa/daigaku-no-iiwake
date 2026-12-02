@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { formatDate, toDateString } from '../../lib/format';
+import { url } from '../../lib/url';
+
+const sources = (await getCollection('sources')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+---
+
+<Base title="資料" description="記録の根拠にした一次資料の一覧">
+  <h1>資料</h1>
+  <p>記録の根拠にした一次資料を、日付の新しい順に並べています。</p>
+
+  {sources.length > 0 ? (
+    <ul>
+      {sources.map((source) => (
+        <li>
+          <time datetime={toDateString(source.data.date)}>{formatDate(source.data.date)}</time>
+          {' '}
+          <a href={url(`sources/${source.id}/`)}>{source.data.title}</a>
+          <br />
+          <small>{source.data.publisher}</small>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p>まだ資料がありません。</p>
+  )}
+</Base>

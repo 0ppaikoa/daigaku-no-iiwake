@@ -1,0 +1,54 @@
+---
+import 'normalize.css/normalize.css';
+import 'sakura.css/css/sakura.css';
+import { SITE_DESCRIPTION, SITE_NAME } from '../lib/site';
+import { url } from '../lib/url';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = SITE_DESCRIPTION,
+} = Astro.props;
+
+const pageTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+  </head>
+  <body>
+    <header>
+      <p><a href={url()}>{SITE_NAME}</a></p>
+      <nav>
+        <a href={url('records/')}>記録</a>
+        <span aria-hidden="true"> ・ </span>
+        <a href={url('sources/')}>資料</a>
+        <span aria-hidden="true"> ・ </span>
+        <a href={url('about/')}>この記録について</a>
+      </nav>
+      <hr />
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer>
+      <hr />
+      <p>
+        <small>
+          このサイトは非公式です。筑波大学や関係機関の公式サイトではありません。
+        </small>
+      </p>
+    </footer>
+  </body>
+</html>

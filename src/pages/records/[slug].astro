@@ -1,0 +1,71 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { formatDate, toDateString } from '../../lib/format';
+import { url } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const records = await getCollection('records');
+
+  return records.map((record) => ({
+    params: { slug: record.id },
+    props: { record },
+  }));
+}
+
+const { record } = Astro.props;
+const { Content } = await render(record);
+
+const allSources = await getCollection('sources');
+const sourcesById = new Map(allSources.map((source) => [source.id, source]));
+const citedSources = record.data.sources.map((id) => ({
+  id,
+  entry: sourcesById.get(id),
+}));
+---
+
+<Base title={record.data.title} description={record.data.question}>
+  <article>
+    <h1>{record.data.title}</h1>
+    <p>
+      <time datetime={toDateString(record.data.date)}>{formatDate(record.data.date)}</time>
+    </p>
+
+    <dl>
+      <dt>場面</dt>
+      <dd>{record.data.occasion}</dd>
+      <dt>質問</dt>
+      <dd>{record.data.question}</dd>
+    </dl>
+
+    <h2>回答</h2>
+    <blockquote>
+      <Content />
+    </blockquote>
+
+    {record.data.note && (
+      <p>
+        <small>注釈: {record.data.note}</small>
+      </p>
+    )}
+
+    <h2>出典</h2>
+    {citedSources.length > 0 ? (
+      <ul>
+        {citedSources.map(({ id, entry }) => (
+          <li>
+            {entry ? (
+              <a href={url(`sources/${entry.id}/`)}>{entry.data.title}</a>
+            ) : (
+              <span>{id}（未登録）</span>
+            )}
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p>出典はまだ登録されていません。</p>
+    )}
+  </article>
+
+  <p><a href={url('records/')}>記録の一覧に戻る</a></p>
+</Base>

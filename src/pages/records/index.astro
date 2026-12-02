@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { formatDate, toDateString } from '../../lib/format';
+import { url } from '../../lib/url';
+
+const records = (await getCollection('records')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+---
+
+<Base title="記録" description="大学の説明を日付順に並べた記録">
+  <h1>記録</h1>
+  <p>大学が寄宿料について出した説明を、日付の新しい順に並べています。</p>
+
+  {records.length > 0 ? (
+    <ol>
+      {records.map((record) => (
+        <li>
+          <time datetime={toDateString(record.data.date)}>{formatDate(record.data.date)}</time>
+          {' '}
+          <a href={url(`records/${record.id}/`)}>{record.data.title}</a>
+          <p>{record.data.question}</p>
+        </li>
+      ))}
+    </ol>
+  ) : (
+    <p>まだ記録がありません。</p>
+  )}
+</Base>
