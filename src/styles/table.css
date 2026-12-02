@@ -1,0 +1,13 @@
+/* Sakura.css の表は罫線が背景色に近く、見えにくい。表だけ罫線を補う。 */
+main table th,
+main table td {
+  border: 1px solid #c4c4c4;
+}
+
+main table thead th {
+  background-color: #ececec;
+}
+
+main table tbody th {
+  background-color: #f3f3f3;
+}
