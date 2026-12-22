@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+
+const DISCORD_URL = 'https://discord.gg/d38DxbkAM2';
+const ENQUETE_URL = 'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=_V1bnp1m-E6yQEIpy_SoPXAaWq9I6oRGoT-X2n_GCshUM1c0WjFQVkYxRDI3TVhRU0VIWkpNQ0pITS4u';
+---
+
+<Base>
+  {/* if the referer is `discord`, show the Discord banner */}
+  <div class="banner" data-banner="discord" hidden>
+    <p>
+      Discordサーバーに参加して、最新情報を受け取りましょう！
+      <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer">Discordサーバーに参加する</a>
+    </p>
+  </div>
+
+  {/* if the referer is `enquete`, show the Enquete banner */}
+  <div class="banner" data-banner="enquete" hidden>
+    <p>
+      アンケートにご協力ください！あなたの意見が寄宿料増額の撤回に向けた活動に役立ちます。
+      <a href={ENQUETE_URL} target="_blank" rel="noopener noreferrer">アンケートに回答する</a>
+    </p>
+  </div>
+
+  {/* fallback banner when `r` is neither `discord` nor `enquete` */}
+  <div class="banner" data-banner="default" hidden>
+    <p>
+      最新情報を受け取りたい方は、ぜひDiscordサーバーに参加してください！
+      <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer">Discordサーバーに参加する</a>
+    </p>
+    <p>
+      アンケートにご協力ください！あなたの意見が寄宿料増額の撤回に向けた活動に役立ちます。
+      <a href={ENQUETE_URL} target="_blank" rel="noopener noreferrer">アンケートに回答する</a>
+    </p>
+  </div>
+
+  <script define:vars={{ DISCORD_URL, ENQUETE_URL }}>
+    // Get the query parameter `r` from the URL on the client side (required for static builds)
+    // `r` is the Redirect distinct ID, which is used to track where the user came from
+    // and decide where to redirect
+    // the value can take `discord` | `enquete`
+    const referer = new URLSearchParams(window.location.search).get('r') || '';
+    const redirects = {
+      discord: DISCORD_URL,
+      enquete: ENQUETE_URL,
+    };
+
+    // Guard against Object.prototype keys such as `toString`
+    const redirectUrl = Object.hasOwn(redirects, referer) ? redirects[referer] : '';
+
+    // Show only the banner matching `r` (or the fallback banner otherwise)
+    const bannerKey = redirectUrl ? referer : 'default';
+    const banner = document.querySelector(`[data-banner="${bannerKey}"]`);
+    if (banner) {
+      banner.hidden = false;
+    }
+
+    // Redirect after 1000 msec if the referer is `discord` or `enquete`
+    if (redirectUrl) {
+      setTimeout(() => {
+        window.location.href = redirectUrl;
+      }, 1000);
+    }
+  </script>
+</Base>
