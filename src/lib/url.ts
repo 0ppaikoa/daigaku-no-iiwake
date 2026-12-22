@@ -1,7 +1,7 @@
-const base = import.meta.env.BASE_URL.endsWith('/')
+const base = import.meta.env.BASE_URL.endsWith("/")
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
 
-export function url(path = ''): string {
-  return `${base}${path.replace(/^\/+/, '')}`;
+export function url(path = ""): string {
+  return `${base}${path.replace(/^\/+/, "")}`;
 }

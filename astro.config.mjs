@@ -1,11 +1,6 @@
-import { defineConfig } from 'astro/config';
+import { defineConfig } from "astro/config";
 
 export default defineConfig({
-  site: 'https://0ppaikoa.github.io',
-  base: '/daigaku-no-iiwake',
-  vite: {
-    server: {
-      allowedHosts: ['.ouchiserver.aokiapp.com'],
-    },
-  },
+  site: "https://fee-tekkai.openmyna.dev/",
+  base: "/",
 });

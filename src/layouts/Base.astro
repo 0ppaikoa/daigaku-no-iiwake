@@ -29,13 +29,13 @@ const pageTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
   <body>
     <header>
       <p><a href={url()}>{SITE_NAME}</a></p>
+      <small>
       <nav>
-        <a href={url('records/')}>記録</a>
+        <a href={url('/')}>トップページ</a>
         <span aria-hidden="true"> ・ </span>
-        <a href={url('sources/')}>資料</a>
-        <span aria-hidden="true"> ・ </span>
-        <a href={url('about/')}>この記録について</a>
+        <a href={url('about/')}>このウェブサイトについて</a>
       </nav>
+      </small>
       <hr />
     </header>
 
@@ -47,7 +47,7 @@ const pageTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
       <hr />
       <p>
         <small>
-          このサイトは非公式です。筑波大学や関係機関の公式サイトではありません。
+          © 2027 <a href={url()}>筑波大学学生宿舎寄宿料増額の撤回を求める会</a>
         </small>
       </p>
     </footer>
